@@ -1,0 +1,32 @@
+.img-comp-container {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+
+.img-comp-container img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-comp-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%; /* Initially half */
+  height: 100%;
+  overflow: hidden;
+  transition: width 0.2s;
+}
+
+.img-comp-slider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 100%;
+  background: #007bff;
+  cursor: ew-resize;
+  z-index: 10;
+}

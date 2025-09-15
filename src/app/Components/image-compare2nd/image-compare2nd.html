@@ -1,0 +1,16 @@
+<div class="container my-5">
+  <h3 class="text-center mb-4">Dynamic Image Comparison Slider</h3>
+
+  <div *ngFor="let item of comparisons" class="img-comp-container position-relative my-4">
+    <img [src]="item.before" class="img-fluid w-100" alt="Before Image" />
+
+    <div class="img-comp-overlay" #overlay>
+      <img [src]="item.after" class="img-fluid w-100" alt="After Image" />
+    </div>
+
+   <div class="img-comp-slider"
+         (mousedown)="startSlide($event, overlay)"
+         (touchstart)="startSlide($event, overlay)">
+    </div>
+  </div>
+</div>

@@ -1,0 +1,61 @@
+<div class="comparison-container" [class.vertical]="isVerticalMode">
+  <div class="image-container">
+    <img [src]="beforeImage" alt="Before" class="image-before" style="filter: brightness(60%)"
+         [ngStyle]="isVerticalMode 
+            ? {'clip-path': 'inset(' + (100 - sliderPosition) + '% 0 0 0)'}
+            : {'clip-path': 'inset(0 ' + (100 - sliderPosition) + '% 0 0)'}">
+
+
+    <img [src]="afterImage" alt="After" class="image-after">
+
+   <div class="divider"
+         [style.left.%]="!isVerticalMode ? sliderPosition : null"
+         [style.top.%]="isVerticalMode ? (100 - sliderPosition) : null"
+         (mousedown)="startDrag($event)"
+         (touchstart)="startDrag($event)">
+      <div class="slider-handle">
+        <i class="bi bi-arrow-left-right" *ngIf="!isVerticalMode"></i>
+        <i class="bi bi-arrow-up-down" *ngIf="isVerticalMode"></i>
+      </div>
+    </div>
+
+    <div class="comparison-label label-before">{{beforeLabel}}</div>
+    <div class="comparison-label label-after">{{afterLabel}}</div>
+  </div>
+</div>
+
+<div class="slider-controls">
+  <button class="btn btn-outline-primary btn-control" (click)="adjustSlider(-10)">
+    <i class="bi bi-dash-lg"></i>
+  </button>
+
+  <div class="slider-position">
+    <span>{{sliderPosition}}%</span>
+  </div>
+
+  <button class="btn btn-outline-primary btn-control" (click)="adjustSlider(10)">
+    <i class="bi bi-plus-lg"></i>
+  </button>
+
+  <button class="btn btn-outline-secondary" (click)="resetSlider()">
+    <i class="bi bi-arrow-clockwise"></i> Reset
+  </button>
+</div>
+
+<p class="instructions">Drag the slider handle or use the buttons to compare images</p>
+
+<div class="mode-toggle">
+  <div class="btn-group" role="group">
+    <input type="radio" class="btn-check" name="mode" id="horizontalMode" 
+           [checked]="!isVerticalMode" (click)="setMode(false)">
+    <label class="btn btn-outline-primary" for="horizontalMode">
+      <i class="bi bi-arrows-collapse"></i> Horizontal
+    </label>
+    
+    <input type="radio" class="btn-check" name="mode" id="verticalMode" 
+           [checked]="isVerticalMode" (click)="setMode(true)">
+    <label class="btn btn-outline-primary" for="verticalMode">
+      <i class="bi bi-arrows-collapse-vertical"></i> Vertical
+    </label>
+  </div>
+</div>

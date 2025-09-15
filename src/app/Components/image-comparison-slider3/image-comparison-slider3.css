@@ -1,0 +1,212 @@
+:host {
+  display: block;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.comparison-container {
+  position: relative;
+  max-width: 900px;
+  margin: 2rem auto;
+  box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.image-container {
+  position: relative;
+  overflow: hidden;
+  height: 500px;
+  background: #f8f9fa;
+}
+
+.image-before, .image-after {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.image-before {
+  z-index: 2;
+  transition: clip-path 0.2s ease;
+}
+
+.divider {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 4px;
+  background: white;
+  transform: translateX(-50%);
+  z-index: 10;
+  cursor: ew-resize;
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.3);
+}
+
+.slider-handle {
+  position: absolute;
+  width: 44px;
+  height: 44px;
+  background: white;
+  border-radius: 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 11;
+  cursor: ew-resize;
+  transition: all 0.2s ease;
+}
+
+.slider-handle:hover {
+  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+  transform: translate(-50%, -50%) scale(1.05);
+}
+
+.slider-handle i {
+  color: #444;
+  font-size: 18px;
+}
+
+.comparison-label {
+  position: absolute;
+  background: rgba(0, 0, 0, 0.7);
+  color: white;
+  padding: 8px 16px;
+  border-radius: 20px;
+  font-size: 14px;
+  font-weight: 500;
+  z-index: 20;
+  pointer-events: none;
+}
+
+.label-before {
+  top: 20px;
+  left: 20px;
+}
+
+.label-after {
+  top: 20px;
+  right: 20px;
+}
+
+.slider-controls {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  margin-top: 1.5rem;
+}
+
+.slider-position {
+  background: #f8f9fa;
+  border-radius: 20px;
+  padding: 8px 20px;
+  font-weight: 500;
+  color: #495057;
+  min-width: 120px;
+  text-align: center;
+  box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.btn-control {
+  border-radius: 50%;
+  width: 44px;
+  height: 44px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+}
+
+.instructions {
+  text-align: center;
+  margin-top: 1rem;
+  color: #6c757d;
+  font-size: 0.9rem;
+}
+
+.comparison-title {
+  text-align: center;
+  margin: 2rem 0 1rem;
+  color: #212529;
+  font-weight: 600;
+}
+
+.mode-toggle {
+  display: flex;
+  justify-content: center;
+  margin-top: 1.5rem;
+}
+
+.btn-group .btn {
+  border-radius: 20px;
+  padding: 8px 20px;
+}
+
+.btn-check:checked + .btn {
+  background-color: #0d6efd;
+  border-color: #0d6efd;
+}
+
+.vertical .image-before {
+  width: 100%;
+  height: 50%;
+}
+
+.vertical .divider {
+  left: 0;
+  top: 50%;
+  width: 100%;
+  height: 4px;
+  transform: translateY(-50%);
+  cursor: ns-resize;
+}
+
+.vertical .slider-handle {
+  left: 50%;
+  top: 50%;
+  cursor: ns-resize;
+}
+
+.vertical .slider-handle i {
+  transform: rotate(90deg);
+}
+
+/* Animation */
+.image-before {
+  transition: width 0.3s ease, height 0.3s ease;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .image-container {
+    height: 400px;
+  }
+
+  .comparison-label {
+    font-size: 12px;
+    padding: 6px 12px;
+  }
+}
+
+@media (max-width: 576px) {
+  .image-container {
+    height: 300px;
+  }
+
+  .slider-handle {
+    width: 36px;
+    height: 36px;
+  }
+
+  .slider-handle i {
+    font-size: 14px;
+  }
+}

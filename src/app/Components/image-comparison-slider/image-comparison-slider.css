@@ -1,0 +1,85 @@
+/* .img-comp-container {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+}
+
+.img-comp-container img {
+  display: block;
+  height: 100%;
+  object-fit: cover;
+}
+
+.img-comp-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%; 
+  height: 100%;
+  overflow: hidden;
+  transition: width 0.2s;
+}
+
+.img-comp-slider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 5px;
+  height: 100%;
+  background: #007bff;
+  cursor: ew-resize;
+  z-index: 10;
+} */
+
+.img-comp-container {
+  position: relative;
+  height: 400px;
+  overflow: hidden;
+  border-radius: 12px; /* smooth corners */
+  box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+}
+
+.img-comp-container img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  user-select: none;
+  pointer-events: none;
+}
+
+.img-comp-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 50%; /* Initially half */
+  height: 100%;
+  overflow: hidden;
+  transition: width 0.25s ease-out; /* smoother transition */
+  will-change: width;
+}
+
+.img-comp-slider {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  width: 30px;
+  height: 30px;
+  margin-left: -15px; /* center handle */
+  top: 50%;
+  margin-top: -15px;
+  background: #fff;
+  border: 3px solid #007bff;
+  border-radius: 50%;
+  cursor: grab;
+  z-index: 10;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+  transition: background 0.2s, transform 0.1s;
+}
+
+.img-comp-slider:active {
+  cursor: grabbing;
+  transform: scale(1.1);
+  background: #007bff;
+  color: #fff;
+}
