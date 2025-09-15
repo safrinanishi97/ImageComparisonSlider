@@ -155,29 +155,6 @@
   border-color: #0d6efd;
 }
 
-.vertical .image-before {
-  width: 100%;
-  height: 50%;
-}
-
-.vertical .divider {
-  left: 0;
-  top: 50%;
-  width: 100%;
-  height: 4px;
-  transform: translateY(-50%);
-  cursor: ns-resize;
-}
-
-.vertical .slider-handle {
-  left: 50%;
-  top: 50%;
-  cursor: ns-resize;
-}
-
-.vertical .slider-handle i {
-  transform: rotate(90deg);
-}
 
 /* Animation */
 .image-before {

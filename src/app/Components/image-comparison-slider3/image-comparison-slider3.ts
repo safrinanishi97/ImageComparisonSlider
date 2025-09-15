@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, ElementRef, HostListener, ViewChild } from '@angular/core';
+import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 
 @Component({
@@ -9,12 +9,11 @@ import { FormsModule } from '@angular/forms';
   styleUrl: './image-comparison-slider3.css'
 })
 export class ImageComparisonSlider3 {
-sliderPosition = 50;
-  isVerticalMode = false;
+  sliderPosition = 50; 
   isDragging = false;
 
   beforeImage = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?...';
-    // beforeImage = 'https://picsum.photos/id/1018/1000/600';
+  
   afterImage = 'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?...';
   beforeLabel = 'Original';
   afterLabel = 'Enhanced';
@@ -22,10 +21,8 @@ sliderPosition = 50;
   ngOnInit(): void {
     document.addEventListener('mousemove', this.onDrag.bind(this));
     document.addEventListener('touchmove', this.onDrag.bind(this));
-
     document.addEventListener('mouseup', this.stopDrag.bind(this));
     document.addEventListener('touchend', this.stopDrag.bind(this));
-
     document.addEventListener('keydown', this.handleKeyboard.bind(this));
   }
 
@@ -40,16 +37,14 @@ sliderPosition = 50;
     const container = document.querySelector('.comparison-container') as HTMLElement;
     if (!container) return;
 
-    const rect = container.getBoundingClientRect();
-    let position: number;
+    const rectangle = container.getBoundingClientRect();
 
-    if (this.isVerticalMode) {
-      const y = event.type === 'touchmove' ? event.touches[0].clientY : event.clientY;
-      position = 100 - Math.max(0, Math.min(100, ((y - rect.top) / rect.height) * 100));
-    } else {
-      const x = event.type === 'touchmove' ? event.touches[0].clientX : event.clientX;
-      position = Math.max(0, Math.min(100, ((x - rect.left) / rect.width) * 100));
-    }
+
+    const horizontalCoordinate = event.type === 'touchmove' ? event.touches[0].clientX : event.clientX;
+
+    let position = ((horizontalCoordinate - rectangle.left) / rectangle.width) * 100;
+
+    position = Math.max(0, Math.min(100, position));
 
     this.sliderPosition = Math.round(position);
   }
@@ -67,19 +62,10 @@ sliderPosition = 50;
   }
 
   handleKeyboard(event: KeyboardEvent): void {
-    if (event.key === 'ArrowLeft' && !this.isVerticalMode) {
+    if (event.key === 'ArrowLeft') {
       this.sliderPosition = Math.max(0, this.sliderPosition - 1);
-    } else if (event.key === 'ArrowRight' && !this.isVerticalMode) {
+    } else if (event.key === 'ArrowRight') {
       this.sliderPosition = Math.min(100, this.sliderPosition + 1);
-    } else if (event.key === 'ArrowUp' && this.isVerticalMode) {
-      this.sliderPosition = Math.min(100, this.sliderPosition + 1);
-    } else if (event.key === 'ArrowDown' && this.isVerticalMode) {
-      this.sliderPosition = Math.max(0, this.sliderPosition - 1);
     }
-  }
-
-  setMode(isVertical: boolean): void {
-    this.isVerticalMode = isVertical;
-    this.sliderPosition = 50;
   }
 }
